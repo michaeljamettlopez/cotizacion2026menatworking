@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEN AT WORKING | Generador de cotizaciones</title>
+
+<style>
+:root {
+    --pistachio: #b7d78b;
+    --pistachio-dark: #789b4c;
+    --pale: #f3f8e9;
+    --ink: #263222;
+    --muted: #66735d;
+    --white: #fff;
+    --line: #dce8cd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #edf5df, #f8faf3);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    padding: 28px 14px;
+}
+
+.wrap {
+    max-width: 980px;
+    margin: auto;
+}
+
+header {
+    background: var(--pistachio);
+    border-radius: 20px 20px 0 0;
+    padding: 26px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    font-weight: 900;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 1px;
+}
+
+.tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #40552d;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+main {
+    background: white;
+    padding: 28px 30px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 15px 45px #52663a18;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 4px 0 16px;
+    color: var(--pistachio-dark);
+}
+
+.section {
+    margin-bottom: 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--muted);
+}
+
+input, textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fcfef9;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--pistachio-dark);
+    box-shadow: 0 0 0 3px #b7d78b44;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.items-head,
+.item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px 145px 42px;
+    gap: 9px;
+    align-items: center;
+}
+
+.items-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 4px 8px;
+}
+
+.item {
+    margin-bottom: 9px;
+}
+
+.item input {
+    min-width: 0;
+}
+
+.remove {
+    border: 0;
+    border-radius: 9px;
+    background: #fbe9e5;
+    color: #a13d2a;
+    font-size: 20px;
+    height: 42px;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add {
+    background: var(--pale);
+    color: #526f32;
+    border: 1px solid var(--line);
+}
+
+.pdf {
+    background: var(--pistachio-dark);
+    color: white;
+}
+
+.clear {
+    background: #f0f2ed;
+    color: #586250;
+}
+
+.summary {
+    margin: 22px 0 0 auto;
+    max-width: 360px;
+    background: var(--pale);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.total-line strong {
+    font-size: 24px;
+    color: #526f32;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 18px;
+    line-height: 1.5;
+}
+
+.negative-note {
+    color: #a13d2a;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 18px 0 0;
+    line-height: 1.7;
+}
+
+@media(max-width:620px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    header, main {
+        padding: 20px 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .items-head {
+        display: none;
+    }
+
+    .item {
+        grid-template-columns: minmax(0, 1fr) 75px 110px 38px;
+        gap: 6px;
+    }
+
+    .item input {
+        padding: 10px 7px;
+        font-size: 13px;
+    }
+
+    .summary {
+        max-width: none;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+        font-size: 12px;
+    }
+
+    .wrap {
+        max-width: none;
+    }
+
+    header {
+        border-radius: 0;
+        padding: 18px 22px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    main {
+        box-shadow: none;
+        padding: 20px 22px;
+    }
+
+    .actions,
+    .remove,
+    .no-print {
+        display: none !important;
+    }
+
+    input, textarea {
+        border: 0;
+        background: transparent;
+        box-shadow: none !important;
+        padding: 5px 0;
+        color: #222;
+        appearance: none;
+    }
+
+    .item {
+        break-inside: avoid;
+    }
+
+    .summary {
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    footer {
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+    <div>
+        <div class="brand">MEN AT WORKING</div>
+        <div class="tag">
+            GASFITERÍA · PINTURA · CERRAJERÍA · CERÁMICA ·
+            ESTRUCTURAS METÁLICAS · RESTAURACIÓN DE MUEBLES ·
+            ALBAÑILERÍA · MUEBLES A MEDIDA · TECHOS ·
+            ELECTRICIDAD · VIDRIERÍA
+        </div>
+    </div>
+    <div class="header-mark" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<section class="section">
+    <h2>Datos de la cotización</h2>
+
+    <div class="grid">
+
+        <div class="field">
+            <label for="quoteNo">Número de cotización</label>
+            <input id="quoteNo" placeholder="Ej. COT-001">
+        </div>
+
+        <div class="field">
+            <label for="quoteDate">Fecha</label>
+            <input id="quoteDate" type="date">
+        </div>
+
+        <div class="field">
+            <label for="client">Nombre del cliente</label>
+            <input id="client" placeholder="Nombre o empresa">
+        </div>
+
+        <div class="field">
+            <label for="phone">Teléfono del cliente</label>
+            <input id="phone" type="tel" placeholder="+56 9 ...">
+        </div>
+
+        <div class="field full">
+            <label for="address">Dirección del cliente</label>
+            <input id="address" placeholder="Calle, número, comuna">
+        </div>
+
+        <div class="field full">
+            <label for="quoteName">Nombre de la cotización / trabajo</label>
+            <input id="quoteName" placeholder="Ej. Remodelación de oficina">
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+
+    <h2>Ítems de trabajo</h2>
+
+    <div class="items-head">
+        <span>Descripción del trabajo</span>
+        <span>Cantidad</span>
+        <span>Valor unitario ($)</span>
+        <span></span>
+    </div>
+
+    <div id="items"></div>
+
+    <div class="actions no-print">
+        <button class="add" type="button" id="addItem">
+            ＋ Agregar ítem
+        </button>
+    </div>
+
+    <div class="summary">
+        <div class="total-line">
+            <span>Total cotización</span>
+            <strong id="grandTotal">$0</strong>
+        </div>
+
+        <div class="note">
+            Valores expresados en pesos chilenos (CLP).
+            El total se calcula automáticamente.
+        </div>
+
+        <div class="negative-note">
+            Puedes ingresar valores negativos para descuentos,
+            devoluciones o ajustes. Estos se restarán del total.
+        </div>
+    </div>
+
+</section>
+
+<section class="section">
+    <h2>Observaciones</h2>
+
+    <div class="field">
+        <textarea id="notes" rows="3"
+        placeholder="Condiciones, plazos, materiales u otra información (opcional)"></textarea>
+    </div>
+</section>
+
+<div class="actions no-print">
+
+    <button class="pdf" type="button" id="makePdf">
+        ⬇ Generar PDF / Imprimir
+    </button>
+
+    <button class="clear" type="button" id="clearForm">
+        Limpiar formulario
+    </button>
+
+</div>
+
+<footer>
+    MEN AT WORKING · Gracias por preferir nuestros servicios.<br>
+    PRESUPUESTO GRATIS · ATENCIÓN 24/7<br>
+    LLAMAR O WHATSAPP AL +56 9 9554 2918 · MICHAEL JAMETT L.<br><br>
+
+    Valores promedio de internet. Para realizar el trabajo se necesita
+    el depósito de la suma correspondiente a los materiales requeridos.
+    Una vez realizado el trabajo, se cancela la mano de obra.<br>
+
+    Si el trabajo se realiza en un edificio, enviar dirección exacta
+    e informar en conserjería la hora de la visita para gestionar
+    estacionamiento de visitas.<br>
+
+    No se trabaja los fines de semana, salvo casos especiales.<br>
+
+    Los valores indicados corresponden al precio del servicio sin
+    documento tributario adicional. En caso de requerir boleta,
+    se deberá considerar el tratamiento tributario correspondiente,
+    según la normativa vigente.<br><br>
+
+    Favor avisar si acepta la cotización. Gracias.
+</footer>
+
+</main>
+</div>
+
+<script>
+const itemsEl = document.getElementById('items');
+
+const money = n =>
+    new Intl.NumberFormat('es-CL', {
+        style: 'currency',
+        currency: 'CLP',
+        maximumFractionDigits: 0
+    }).format(n || 0);
+
+
+/* AGREGAR ÍTEM */
+function addItem(description = '', quantity = 1, price = '') {
+
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    row.innerHTML = `
+        <input class="description"
+               aria-label="Descripción"
+               placeholder="Descripción del trabajo">
+
+        <input class="quantity"
+               aria-label="Cantidad"
+               type="number"
+               min="0"
+               step="1"
+               value="1">
+
+        <input class="price"
+               aria-label="Valor unitario"
+               type="number"
+               step="1"
+               placeholder="Ej: 25000 o -5000">
+
+        <button class="remove"
+                type="button"
+                aria-label="Eliminar ítem"
+                title="Eliminar">×</button>
+    `;
+
+    row.querySelector('.description').value = description;
+    row.querySelector('.quantity').value = quantity;
+    row.querySelector('.price').value = price;
+
+    row.addEventListener('input', updateTotal);
+
+    row.querySelector('.remove').addEventListener('click', () => {
+        row.remove();
+        updateTotal();
+    });
+
+    itemsEl.appendChild(row);
+    updateTotal();
+}
+
+
+/* CALCULAR TOTAL CON VALORES NEGATIVOS */
+function updateTotal() {
+
+    let total = 0;
+
+    itemsEl.querySelectorAll('.item').forEach(row => {
+
+        const qty =
+            Number(row.querySelector('.quantity').value) || 0;
+
+        const price =
+            Number(row.querySelector('.price').value) || 0;
+
+        // Cantidad no negativa.
+        // Precio unitario puede ser positivo o negativo.
+        total += Math.max(0, qty) * price;
+    });
+
+    document.getElementById('grandTotal').textContent =
+        money(total);
+}
+
+
+/* AGREGAR NUEVA FILA */
+document.getElementById('addItem').addEventListener('click', () => {
+    addItem();
+});
+
+
+/* IMPRIMIR / GUARDAR COMO PDF */
+document.getElementById('makePdf').addEventListener('click', () => {
+
+    if (!document.getElementById('client').value.trim()) {
+        alert('Por favor, ingresa el nombre del cliente antes de generar el PDF.');
+        document.getElementById('client').focus();
+        return;
+    }
+
+    if (!itemsEl.querySelector('.item')) {
+        alert('Agrega al menos un ítem de trabajo.');
+        return;
+    }
+
+    updateTotal();
+    window.print();
+});
+
+
+/* LIMPIAR FORMULARIO */
+document.getElementById('clearForm').addEventListener('click', () => {
+
+    if (!confirm('¿Seguro que deseas borrar todos los datos?')) {
+        return;
+    }
+
+    document.querySelectorAll('main input, main textarea')
+        .forEach(el => el.value = '');
+
+    itemsEl.innerHTML = '';
+
+    addItem();
+
+    document.getElementById('quoteDate').value =
+        new Date().toISOString().slice(0, 10);
+
+    updateTotal();
+});
+
+
+/* FECHA AUTOMÁTICA */
+document.getElementById('quoteDate').value =
+    new Date().toISOString().slice(0, 10);
+
+
+/* PRIMER ÍTEM */
+addItem();
+
+updateTotal();
+
+</script>
+
+</body>
+</html>
